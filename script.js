@@ -150,3 +150,4 @@ if (invasion && "IntersectionObserver" in window) {
 
   invasionObserver.observe(invasion);
 }
+
