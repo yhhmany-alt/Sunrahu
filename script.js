@@ -2,34 +2,41 @@
 // sunrahu christmas
 
 // scroll reveals
+
 const revealItems = document.querySelectorAll(".reveal");
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
   });
-}, {
-  threshold: 0.12
-});
 
-revealItems.forEach((item) => {
-  revealObserver.observe(item);
-});
+  revealItems.forEach((item) => {
+    revealObserver.observe(item);
+  });
+} else {
+  revealItems.forEach((item) => {
+    item.classList.add("visible");
+  });
+}
 
 
-// makima and yor
+// images
 
-function addGif(containerId, imagePath, altText) {
+function addImage(containerId, imageUrl, altText) {
   const container = document.getElementById(containerId);
 
   if (!container) return;
 
   const image = document.createElement("img");
 
-  image.src = imagePath;
+  image.src = imageUrl;
   image.alt = altText;
   image.className = "random-gif";
 
@@ -40,35 +47,35 @@ function addGif(containerId, imagePath, altText) {
   container.appendChild(image);
 }
 
-addGif(
+
+// your original images
+
+addImage(
   "mommy-one",
   "https://files.catbox.moe/oj4xtc.gif",
   "makima"
 );
 
-addGif(
+addImage(
   "mommy-two",
   "https://files.catbox.moe/9asoun.jpg",
   "yor"
 );
 
 
-// actual gray rat photos
-// replace these with verified rat photo URLs
+// actual gray fancy rat
 
-const ratImages = [
-  "https://upload.wikimedia.org/wikipedia/commons/9/9f/Grey_pet_rat.jpg"
-];
+const ratPhoto =
+  "https://upload.wikimedia.org/wikipedia/commons/9/9f/Grey_pet_rat.jpg";
+
 
 function createRat(className) {
   const rat = document.createElement("img");
 
-  rat.src = ratImages[
-    Math.floor(Math.random() * ratImages.length)
-  ];
-
+  rat.src = ratPhoto;
   rat.alt = "gray fancy rat";
   rat.className = className;
+  rat.draggable = false;
 
   rat.onerror = () => {
     rat.remove();
@@ -83,52 +90,63 @@ function createRat(className) {
 const earlyRatArea = document.getElementById("early-rats");
 
 if (earlyRatArea) {
-  earlyRatArea.appendChild(createRat("early-rat"));
+  earlyRatArea.appendChild(
+    createRat("early-rat")
+  );
 }
 
 
-// THE RAT INVASION
+// the invasion
 
 const invasion = document.getElementById("invasion");
 const ratStorm = document.getElementById("rat-storm");
 
 let invasionStarted = false;
 
-const invasionObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting && !invasionStarted) {
-      invasionStarted = true;
-      startRatInvasion();
-    }
-  });
-}, {
-  threshold: 0.1
-});
-
-if (invasion) {
-  invasionObserver.observe(invasion);
-}
-
-
 function startRatInvasion() {
+  if (!ratStorm || !invasion) return;
+
   const totalRats = 110;
 
   for (let i = 0; i < totalRats; i++) {
     const rat = createRat("invading-rat");
 
-    rat.style.left = Math.random() * 100 + "%";
-    rat.style.top = Math.random() * 100 + "%";
+    const size = Math.random() * 115 + 65;
 
-    rat.style.animationDelay =
-      Math.random() * 4 + "s";
+    rat.style.width = size + "px";
+    rat.style.left = Math.random() * 96 + "%";
+    rat.style.top = Math.random() * 95 + "%";
 
     rat.style.setProperty(
       "--rotation",
-      Math.random() * 70 - 35 + "deg"
+      Math.random() * 90 - 45 + "deg"
     );
+
+    rat.style.animationDelay =
+      Math.random() * 3 + "s";
+
+    rat.style.zIndex =
+      Math.floor(Math.random() * 4) + 1;
 
     ratStorm.appendChild(rat);
   }
 
   invasion.classList.add("rat-takeover");
+}
+
+
+if (invasion && "IntersectionObserver" in window) {
+  const invasionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !invasionStarted) {
+        invasionStarted = true;
+        startRatInvasion();
+        invasionObserver.disconnect();
+      }
+    });
+  }, {
+    threshold: 0.1
+  });
+
+  invasionObserver.observe(invasion);
 }

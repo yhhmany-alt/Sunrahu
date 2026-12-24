@@ -1,12 +1,12 @@
 
- sunrahu christmas
+/* sunrahu christmas */
 
 :root {
-  --blue: #dce9f5;
+  --blue: #dce8f5;
   --pink: #f4dfe9;
   --lavender: #e9e5f5;
-  --ink: #77728b;
-  --accent: #a59bbd;
+  --text: #77728b;
+  --purple: #9188ad;
 }
 
 * {
@@ -22,22 +22,21 @@ html {
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  color: var(--ink);
+  color: var(--text);
   font-family: "Trebuchet MS", sans-serif;
   background: var(--lavender);
 }
 
 #experience {
-  position: relative;
   width: 100%;
   overflow: hidden;
   background:
     linear-gradient(
       180deg,
-      #e6eafa 0%,
-      #f6e7ef 38%,
-      #e0eafa 70%,
-      #f0dfeb 100%
+      #e5eafa 0%,
+      #f4e5ee 40%,
+      #e0eafa 72%,
+      #f2e0ec 100%
     );
 }
 
@@ -45,46 +44,46 @@ body {
 
 .welcome {
   min-height: 100vh;
+  min-height: 100svh;
   position: relative;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
   padding: 30px 20px;
 }
 
 .welcome-content {
-  transform: translateY(-10px);
+  transform: translateY(-12px);
 }
 
-.small-text {
-  font-size: 11px;
+.date {
+  font-size: 10px;
   letter-spacing: 3px;
-  margin-bottom: 25px;
-  color: #9a92ad;
+  margin-bottom: 26px;
+  color: #9b93ad;
 }
 
 h1 {
   font-family: Georgia, serif;
-  font-weight: normal;
   font-size: clamp(40px, 8vw, 78px);
-  line-height: 1.18;
+  line-height: 1.17;
+  font-weight: normal;
   letter-spacing: -2px;
   color: #8982a7;
 }
 
 .signature {
-  margin-top: 28px;
+  margin-top: 26px;
   font-size: 11px;
   letter-spacing: 2px;
-  color: #a18ba4;
+  color: #9c8da8;
 }
 
 .scroll-hint {
   position: absolute;
-  bottom: 30px;
+  bottom: 28px;
   font-size: 17px;
-  color: #a49bb9;
   animation: float 2s ease-in-out infinite;
 }
 
@@ -92,78 +91,69 @@ h1 {
 
 .floating-note,
 .little-message,
-.photo-area,
 .random-placement,
 .rat-area {
   width: min(90%, 680px);
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
   position: relative;
   text-align: center;
 }
 
 .floating-note {
-  padding: 110px 20px;
+  padding: 115px 20px;
   font-family: Georgia, serif;
-  font-size: 21px;
+  font-size: 22px;
   color: #9886a5;
 }
 
 .little-message {
-  padding: 100px 20px;
+  padding: 90px 20px;
   font-family: Georgia, serif;
-  font-size: 23px;
+  font-size: 24px;
   color: #9185a8;
 }
 
-/* photos */
-
-.photo-area {
-  min-height: 220px;
-  padding: 50px 20px;
-}
-
-.photo-placeholder {
-  width: 180px;
-  min-height: 30px;
-  margin: auto;
-}
-
 .random-placement {
-  padding: 80px 20px;
-  min-height: 150px;
+  min-height: 130px;
+  padding: 65px 20px;
 }
 
 .random-gif {
   display: block;
-  width: min(230px, 70%);
+  width: min(240px, 75%);
   max-height: 300px;
   object-fit: contain;
   margin: 0 auto;
 }
 
+.tiny-text {
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
 /* first rat */
 
 .rat-area {
-  padding: 100px 20px 150px;
+  padding: 90px 20px 150px;
   font-family: Georgia, serif;
   font-size: 23px;
 }
 
 .early-rat {
   display: block;
-  width: 170px;
+  width: 175px;
   max-width: 65%;
   height: auto;
   margin: 30px auto;
-  border-radius: 3px;
-  transform: rotate(-3deg);
+  transform: rotate(-4deg);
 }
 
-/* reveal */
+/* scroll reveal */
 
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(22px);
   transition:
     opacity 0.9s ease,
     transform 0.9s ease;
@@ -174,30 +164,20 @@ h1 {
   transform: translateY(0);
 }
 
-/* RAT APOCALYPSE */
+/* the invasion */
 
 .invasion {
+  min-height: 160vh;
   position: relative;
-  min-height: 130vh;
-  padding: 100px 10px;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    #e8e2f3,
-    #f3dce9,
-    #dce8f7
-  );
-}
-
-.invasion-text {
-  position: relative;
-  z-index: 3;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: clamp(30px, 7vw, 55px);
-  font-weight: normal;
-  color: #8b7fa5;
-  padding: 20px 0;
+  padding: 90px 10px;
+  background:
+    linear-gradient(
+      180deg,
+      #e9e1f3,
+      #f3dce9,
+      #dce8f7
+    );
 }
 
 #rat-storm {
@@ -206,19 +186,44 @@ h1 {
   pointer-events: none;
 }
 
-.invading-rat {
-  position: absolute;
-  width: clamp(75px, 15vw, 170px);
-  height: auto;
-  object-fit: cover;
-  border-radius: 3px;
-  opacity: 0;
-  transform: rotate(var(--rotation)) scale(0.4);
-  animation: ratAppear 0.6s ease forwards;
+.invasion-text {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(65px, 15vw, 130px);
+  color: #827a9e;
+  font-weight: normal;
+  letter-spacing: -7px;
+  transform: rotate(-4deg);
 }
 
-.rat-takeover .invasion-text {
-  transform: rotate(-2deg);
+.invading-rat {
+  position: absolute;
+  height: auto;
+  max-width: 190px;
+  object-fit: cover;
+  border-radius: 2px;
+  opacity: 0;
+  transform: rotate(var(--rotation)) scale(0.2);
+  animation: ratAppear 0.55s ease forwards;
+}
+
+/* tiny photo credit */
+
+.photo-credit {
+  position: absolute;
+  z-index: 6;
+  bottom: 12px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  font-size: 9px;
+  color: #80788e;
+}
+
+.photo-credit a {
+  color: inherit;
 }
 
 /* animations */
@@ -240,7 +245,7 @@ h1 {
   }
 }
 
-/* small screens */
+/* mobile */
 
 @media (max-width: 600px) {
   .floating-note {
@@ -248,7 +253,7 @@ h1 {
   }
 
   .random-placement {
-    padding: 65px 15px;
+    padding: 55px 15px;
   }
 
   .rat-area {
@@ -256,6 +261,10 @@ h1 {
   }
 
   .invasion {
-    min-height: 120vh;
+    min-height: 145vh;
+  }
+
+  .invading-rat {
+    max-width: 125px;
   }
 }
