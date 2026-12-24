@@ -1,6 +1,26 @@
 
 // sunrahu christmas
 
+// snowflakes
+
+const snowLayer = document.getElementById("snow-layer");
+
+if (snowLayer) {
+  for (let i = 0; i < 35; i++) {
+    const snowflake = document.createElement("span");
+
+    snowflake.className = "snowflake";
+    snowflake.textContent = Math.random() > 0.5 ? "❄" : "·";
+    snowflake.style.left = Math.random() * 100 + "%";
+    snowflake.style.fontSize = Math.random() * 10 + 8 + "px";
+    snowflake.style.animationDuration = Math.random() * 10 + 8 + "s";
+    snowflake.style.animationDelay = Math.random() * -15 + "s";
+
+    snowLayer.appendChild(snowflake);
+  }
+}
+
+
 // scroll reveals
 
 const revealItems = document.querySelectorAll(".reveal");
@@ -48,7 +68,7 @@ function addImage(containerId, imageUrl, altText) {
 }
 
 
-// your original images
+// makima and yor
 
 addImage(
   "mommy-one",
@@ -63,7 +83,7 @@ addImage(
 );
 
 
-// actual gray fancy rat
+// rat photo
 
 const ratPhoto =
   "https://upload.wikimedia.org/wikipedia/commons/9/9f/Grey_pet_rat.jpg";
@@ -85,18 +105,36 @@ function createRat(className) {
 }
 
 
-// first rat
+// a few rats early on
 
 const earlyRatArea = document.getElementById("early-rats");
 
 if (earlyRatArea) {
-  earlyRatArea.appendChild(
-    createRat("early-rat")
-  );
+  for (let i = 0; i < 3; i++) {
+    earlyRatArea.appendChild(createRat("early-rat"));
+  }
 }
 
 
-// the invasion
+// more rats in the middle
+
+const middleRatArea = document.getElementById("middle-rats");
+
+if (middleRatArea) {
+  for (let i = 0; i < 8; i++) {
+    const rat = createRat("middle-rat");
+
+    rat.style.setProperty(
+      "--rotation",
+      Math.random() * 35 - 17 + "deg"
+    );
+
+    middleRatArea.appendChild(rat);
+  }
+}
+
+
+// the final invasion
 
 const invasion = document.getElementById("invasion");
 const ratStorm = document.getElementById("rat-storm");
@@ -106,16 +144,16 @@ let invasionStarted = false;
 function startRatInvasion() {
   if (!ratStorm || !invasion) return;
 
- const totalRats = 260;
+  const totalRats = 260;
 
   for (let i = 0; i < totalRats; i++) {
     const rat = createRat("invading-rat");
 
-   const size = Math.random() * 150 + 75;
+    const size = Math.random() * 150 + 65;
 
     rat.style.width = size + "px";
-    rat.style.left = Math.random() * 96 + "%";
-    rat.style.top = Math.random() * 95 + "%";
+    rat.style.left = Math.random() * 98 + "%";
+    rat.style.top = Math.random() * 96 + "%";
 
     rat.style.setProperty(
       "--rotation",
@@ -130,8 +168,6 @@ function startRatInvasion() {
 
     ratStorm.appendChild(rat);
   }
-
-  invasion.classList.add("rat-takeover");
 }
 
 
@@ -150,4 +186,3 @@ if (invasion && "IntersectionObserver" in window) {
 
   invasionObserver.observe(invasion);
 }
-
