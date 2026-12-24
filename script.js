@@ -106,12 +106,12 @@ let invasionStarted = false;
 function startRatInvasion() {
   if (!ratStorm || !invasion) return;
 
-  const totalRats = 110;
+ const totalRats = 260;
 
   for (let i = 0; i < totalRats; i++) {
     const rat = createRat("invading-rat");
 
-    const size = Math.random() * 115 + 65;
+   const size = Math.random() * 150 + 75;
 
     rat.style.width = size + "px";
     rat.style.left = Math.random() * 96 + "%";
