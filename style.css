@@ -1,0 +1,254 @@
+
+/* sunrahu christmas ♡ */
+
+:root {
+  --blue: #dce8f8;
+  --pink: #f5dce9;
+  --lavender: #e8e3f7;
+  --purple: #aaa2ce;
+  --text: #77718f;
+  --white: #fffaff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--lavender);
+  color: var(--text);
+  font-family: "Trebuchet MS", sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* main continuous page */
+
+#experience {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 20%, #f9e7f0 0%, transparent 35%),
+    radial-gradient(ellipse at 85% 55%, #dce9fa 0%, transparent 40%),
+    linear-gradient(180deg, #e6e8fa, #f8e5ee 48%, #e3e9fa);
+}
+
+/* welcome */
+
+.welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: lowercase;
+  color: #a29abb;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 8vw, 86px);
+  font-weight: normal;
+  line-height: 1.15;
+  letter-spacing: -3px;
+  color: #8b82b2;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #a18da9;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 35px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* floating content */
+
+.floating-note,
+.little-message,
+.mommy-placement,
+.rat-area {
+  width: min(90%, 650px);
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.floating-note {
+  padding: 100px 20px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: #a17eaa;
+}
+
+.little-message {
+  padding: 120px 20px;
+}
+
+.little-message h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: normal;
+  color: #8c83b0;
+  margin-bottom: 16px;
+}
+
+.little-message p:not(.eyebrow) {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.mommy-placement {
+  padding: 100px 20px;
+  min-height: 350px;
+}
+
+#mommy-gif {
+  margin: 20px auto;
+  max-width: 300px;
+}
+
+#mommy-gif img {
+  width: 100%;
+  border-radius: 5px;
+}
+
+/* rats */
+
+.rat-area {
+  padding: 100px 20px 180px;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.early-rat {
+  width: 170px;
+  max-width: 60%;
+  margin: 25px auto;
+  display: block;
+  border-radius: 8px;
+  transform: rotate(-3deg);
+}
+
+/* scroll reveal */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* rat invasion */
+
+.invasion {
+  min-height: 110vh;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 15px;
+  background: linear-gradient(
+    180deg,
+    #e6e1f6,
+    #f3dce9,
+    #dce8f8
+  );
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.invasion-text {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 5vw, 38px);
+  color: #8b7fa9;
+  padding-top: 20px;
+}
+
+#rat-storm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.invading-rat {
+  position: absolute;
+  width: clamp(65px, 12vw, 145px);
+  height: auto;
+  border-radius: 6px;
+  object-fit: cover;
+  opacity: 0;
+  transform: rotate(var(--rotation)) scale(0.5);
+  animation: ratAppear 0.5s ease forwards;
+}
+
+/* animations */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ratAppear {
+  to {
+    opacity: 1;
+    transform: rotate(var(--rotation)) scale(1);
+  }
+}
+
+/* mobile */
+
+@media (max-width: 600px) {
+  .floating-note {
+    padding: 80px 15px;
+  }
+
+  .little-message,
+  .mommy-placement {
+    padding: 90px 15px;
+  }
+
+  .rat-area {
+    padding: 80px 15px 130px;
+  }
+
+  .invasion {
+    min-height: 120vh;
+  }
+}
