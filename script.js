@@ -1,7 +1,7 @@
 
-// sunrahu christmas ♡
+// sunrahu christmas
 
-// reveal things as they enter the screen
+// scroll reveals
 const revealItems = document.querySelectorAll(".reveal");
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -12,7 +12,7 @@ const revealObserver = new IntersectionObserver((entries) => {
     }
   });
 }, {
-  threshold: 0.15
+  threshold: 0.12
 });
 
 revealItems.forEach((item) => {
@@ -20,26 +20,71 @@ revealItems.forEach((item) => {
 });
 
 
-// early rat appearances
-const earlyRatArea = document.getElementById("early-rats");
+// makima and yor
+// add your original gifs to the images folder
 
-const ratImages = [
-  "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=300",
-  "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=300"
-];
+function addGif(containerId, imagePath, altText) {
+  const container = document.getElementById(containerId);
 
-function addEarlyRat() {
-  const rat = document.createElement("img");
-  rat.src = ratImages[Math.floor(Math.random() * ratImages.length)];
-  rat.alt = "a little gray rat";
-  rat.className = "early-rat";
-  earlyRatArea.appendChild(rat);
+  if (!container) return;
+
+  const image = document.createElement("img");
+
+  image.src = imagePath;
+  image.alt = altText;
+  image.className = "random-gif";
+
+  image.onerror = () => {
+    image.remove();
+  };
+
+  container.appendChild(image);
 }
 
-addEarlyRat();
+addGif("mommy-one", "images/makima.gif", "makima");
+addGif("mommy-two", "images/yor.gif", "yor");
 
 
-// the great rat invasion
+// RAT PHOTOS
+// these must be real gray rat photos in your images folder
+
+const ratImages = [
+  "images/rat-1.jpg",
+  "images/rat-2.jpg",
+  "images/rat-3.jpg"
+];
+
+function createRat(className) {
+  const rat = document.createElement("img");
+
+  rat.src = ratImages[
+    Math.floor(Math.random() * ratImages.length)
+  ];
+
+  rat.alt = "gray fancy rat";
+  rat.className = className;
+
+  // never show a broken or missing image
+  rat.onerror = () => {
+    rat.remove();
+  };
+
+  return rat;
+}
+
+
+// first little rat appearance
+
+const earlyRatArea = document.getElementById("early-rats");
+
+if (earlyRatArea) {
+  const firstRat = createRat("early-rat");
+  earlyRatArea.appendChild(firstRat);
+}
+
+
+// THE RAT INVASION
+
 const invasion = document.getElementById("invasion");
 const ratStorm = document.getElementById("rat-storm");
 
@@ -56,22 +101,27 @@ const invasionObserver = new IntersectionObserver((entries) => {
   threshold: 0.1
 });
 
-invasionObserver.observe(invasion);
+if (invasion) {
+  invasionObserver.observe(invasion);
+}
+
 
 function startRatInvasion() {
-  const totalRats = 90;
+  const totalRats = 110;
 
   for (let i = 0; i < totalRats; i++) {
-    const rat = document.createElement("img");
-
-    rat.src = ratImages[i % ratImages.length];
-    rat.alt = "gray rat";
-    rat.className = "invading-rat";
+    const rat = createRat("invading-rat");
 
     rat.style.left = Math.random() * 100 + "%";
     rat.style.top = Math.random() * 100 + "%";
-    rat.style.animationDelay = Math.random() * 3 + "s";
-    rat.style.setProperty("--rotation", Math.random() * 50 - 25 + "deg");
+
+    rat.style.animationDelay =
+      Math.random() * 4 + "s";
+
+    rat.style.setProperty(
+      "--rotation",
+      Math.random() * 70 - 35 + "deg"
+    );
 
     ratStorm.appendChild(rat);
   }

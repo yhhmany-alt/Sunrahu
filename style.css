@@ -1,13 +1,12 @@
 
-/* sunrahu christmas ♡ */
+// sunrahu christmas
 
 :root {
-  --blue: #dce8f8;
-  --pink: #f5dce9;
-  --lavender: #e8e3f7;
-  --purple: #aaa2ce;
-  --text: #77718f;
-  --white: #fffaff;
+  --blue: #dce9f5;
+  --pink: #f4dfe9;
+  --lavender: #e9e5f5;
+  --ink: #77728b;
+  --accent: #a59bbd;
 }
 
 * {
@@ -21,146 +20,153 @@ html {
 }
 
 body {
-  background: var(--lavender);
-  color: var(--text);
-  font-family: "Trebuchet MS", sans-serif;
-  overflow-x: hidden;
   min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Trebuchet MS", sans-serif;
+  background: var(--lavender);
 }
-
-/* main continuous page */
 
 #experience {
   position: relative;
   width: 100%;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 15% 20%, #f9e7f0 0%, transparent 35%),
-    radial-gradient(ellipse at 85% 55%, #dce9fa 0%, transparent 40%),
-    linear-gradient(180deg, #e6e8fa, #f8e5ee 48%, #e3e9fa);
+    linear-gradient(
+      180deg,
+      #e6eafa 0%,
+      #f6e7ef 38%,
+      #e0eafa 70%,
+      #f0dfeb 100%
+    );
 }
 
-/* welcome */
+/* opening */
 
 .welcome {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px 20px;
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
 }
 
-.eyebrow {
+.welcome-content {
+  transform: translateY(-10px);
+}
+
+.small-text {
   font-size: 11px;
   letter-spacing: 3px;
-  text-transform: lowercase;
-  color: #a29abb;
-  margin-bottom: 22px;
+  margin-bottom: 25px;
+  color: #9a92ad;
 }
 
 h1 {
   font-family: Georgia, serif;
-  font-size: clamp(42px, 8vw, 86px);
   font-weight: normal;
-  line-height: 1.15;
-  letter-spacing: -3px;
-  color: #8b82b2;
+  font-size: clamp(40px, 8vw, 78px);
+  line-height: 1.18;
+  letter-spacing: -2px;
+  color: #8982a7;
 }
 
-.subtitle {
-  margin-top: 20px;
-  font-size: 13px;
+.signature {
+  margin-top: 28px;
+  font-size: 11px;
   letter-spacing: 2px;
-  color: #a18da9;
+  color: #a18ba4;
 }
 
 .scroll-hint {
   position: absolute;
-  bottom: 35px;
-  font-size: 11px;
-  letter-spacing: 2px;
+  bottom: 30px;
+  font-size: 17px;
+  color: #a49bb9;
   animation: float 2s ease-in-out infinite;
 }
 
-/* floating content */
+/* scrolling content */
 
 .floating-note,
 .little-message,
-.mommy-placement,
+.photo-area,
+.random-placement,
 .rat-area {
-  width: min(90%, 650px);
+  width: min(90%, 680px);
   margin: 0 auto;
-  text-align: center;
   position: relative;
+  text-align: center;
 }
 
 .floating-note {
-  padding: 100px 20px;
+  padding: 110px 20px;
   font-family: Georgia, serif;
-  font-size: 24px;
-  color: #a17eaa;
+  font-size: 21px;
+  color: #9886a5;
 }
 
 .little-message {
-  padding: 120px 20px;
-}
-
-.little-message h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(28px, 5vw, 44px);
-  font-weight: normal;
-  color: #8c83b0;
-  margin-bottom: 16px;
-}
-
-.little-message p:not(.eyebrow) {
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-.mommy-placement {
   padding: 100px 20px;
-  min-height: 350px;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: #9185a8;
 }
 
-#mommy-gif {
-  margin: 20px auto;
-  max-width: 300px;
+/* photos */
+
+.photo-area {
+  min-height: 220px;
+  padding: 50px 20px;
 }
 
-#mommy-gif img {
-  width: 100%;
-  border-radius: 5px;
+.photo-placeholder {
+  width: 180px;
+  min-height: 30px;
+  margin: auto;
 }
 
-/* rats */
+.random-placement {
+  padding: 80px 20px;
+  min-height: 150px;
+}
+
+.random-gif {
+  display: block;
+  width: min(230px, 70%);
+  max-height: 300px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* first rat */
 
 .rat-area {
-  padding: 100px 20px 180px;
+  padding: 100px 20px 150px;
   font-family: Georgia, serif;
   font-size: 23px;
 }
 
 .early-rat {
-  width: 170px;
-  max-width: 60%;
-  margin: 25px auto;
   display: block;
-  border-radius: 8px;
+  width: 170px;
+  max-width: 65%;
+  height: auto;
+  margin: 30px auto;
+  border-radius: 3px;
   transform: rotate(-3deg);
 }
 
-/* scroll reveal */
+/* reveal */
 
 .reveal {
   opacity: 0;
-  transform: translateY(25px);
+  transform: translateY(20px);
   transition:
-    opacity 1s ease,
-    transform 1s ease;
+    opacity 0.9s ease,
+    transform 0.9s ease;
 }
 
 .reveal.visible {
@@ -168,22 +174,19 @@ h1 {
   transform: translateY(0);
 }
 
-/* rat invasion */
+/* RAT APOCALYPSE */
 
 .invasion {
-  min-height: 110vh;
   position: relative;
+  min-height: 130vh;
+  padding: 100px 10px;
   overflow: hidden;
-  padding: 100px 15px;
   background: linear-gradient(
     180deg,
-    #e6e1f6,
+    #e8e2f3,
     #f3dce9,
-    #dce8f8
+    #dce8f7
   );
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
 }
 
 .invasion-text {
@@ -191,9 +194,10 @@ h1 {
   z-index: 3;
   text-align: center;
   font-family: Georgia, serif;
-  font-size: clamp(22px, 5vw, 38px);
-  color: #8b7fa9;
-  padding-top: 20px;
+  font-size: clamp(30px, 7vw, 55px);
+  font-weight: normal;
+  color: #8b7fa5;
+  padding: 20px 0;
 }
 
 #rat-storm {
@@ -204,13 +208,17 @@ h1 {
 
 .invading-rat {
   position: absolute;
-  width: clamp(65px, 12vw, 145px);
+  width: clamp(75px, 15vw, 170px);
   height: auto;
-  border-radius: 6px;
   object-fit: cover;
+  border-radius: 3px;
   opacity: 0;
-  transform: rotate(var(--rotation)) scale(0.5);
-  animation: ratAppear 0.5s ease forwards;
+  transform: rotate(var(--rotation)) scale(0.4);
+  animation: ratAppear 0.6s ease forwards;
+}
+
+.rat-takeover .invasion-text {
+  transform: rotate(-2deg);
 }
 
 /* animations */
@@ -221,7 +229,7 @@ h1 {
   }
 
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
   }
 }
 
@@ -232,20 +240,19 @@ h1 {
   }
 }
 
-/* mobile */
+/* small screens */
 
 @media (max-width: 600px) {
   .floating-note {
-    padding: 80px 15px;
+    padding: 85px 15px;
   }
 
-  .little-message,
-  .mommy-placement {
-    padding: 90px 15px;
+  .random-placement {
+    padding: 65px 15px;
   }
 
   .rat-area {
-    padding: 80px 15px 130px;
+    padding: 75px 15px 120px;
   }
 
   .invasion {
