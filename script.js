@@ -21,7 +21,6 @@ revealItems.forEach((item) => {
 
 
 // makima and yor
-// add your original gifs to the images folder
 
 function addGif(containerId, imagePath, altText) {
   const container = document.getElementById(containerId);
@@ -41,17 +40,26 @@ function addGif(containerId, imagePath, altText) {
   container.appendChild(image);
 }
 
-addGif("mommy-one", "images/makima.gif", "makima");
-addGif("mommy-two", "images/yor.gif", "yor");
+addGif(
+  "mommy-one",
+  "https://files.catbox.moe/oj4xtc.gif",
+  "makima"
+);
+
+addGif(
+  "mommy-two",
+  "https://files.catbox.moe/9asoun.jpg",
+  "yor"
+);
 
 
-// RAT PHOTOS
-// these must be real gray rat photos in your images folder
+// actual gray rat photos
+// replace these with verified rat photo URLs
 
 const ratImages = [
-  "images/rat-1.jpg",
-  "images/rat-2.jpg",
-  "images/rat-3.jpg"
+  "RAT_IMAGE_URL_1",
+  "RAT_IMAGE_URL_2",
+  "RAT_IMAGE_URL_3"
 ];
 
 function createRat(className) {
@@ -64,7 +72,6 @@ function createRat(className) {
   rat.alt = "gray fancy rat";
   rat.className = className;
 
-  // never show a broken or missing image
   rat.onerror = () => {
     rat.remove();
   };
@@ -73,13 +80,12 @@ function createRat(className) {
 }
 
 
-// first little rat appearance
+// first rat
 
 const earlyRatArea = document.getElementById("early-rats");
 
 if (earlyRatArea) {
-  const firstRat = createRat("early-rat");
-  earlyRatArea.appendChild(firstRat);
+  earlyRatArea.appendChild(createRat("early-rat"));
 }
 
 
