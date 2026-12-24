@@ -57,9 +57,7 @@ addGif(
 // replace these with verified rat photo URLs
 
 const ratImages = [
-  "RAT_IMAGE_URL_1",
-  "RAT_IMAGE_URL_2",
-  "RAT_IMAGE_URL_3"
+  "https://upload.wikimedia.org/wikipedia/commons/9/9f/Grey_pet_rat.jpg"
 ];
 
 function createRat(className) {
