@@ -48,7 +48,7 @@ function addImage(containerId, imageUrl, altText) {
 }
 
 
-// original images
+// your original images
 
 addImage(
   "mommy-one",
@@ -63,7 +63,7 @@ addImage(
 );
 
 
-// rat photo
+// actual gray fancy rat
 
 const ratPhoto =
   "https://upload.wikimedia.org/wikipedia/commons/9/9f/Grey_pet_rat.jpg";
@@ -85,30 +85,14 @@ function createRat(className) {
 }
 
 
-// first rats
+// first rat
 
 const earlyRatArea = document.getElementById("early-rats");
 
 if (earlyRatArea) {
-  for (let i = 0; i < 4; i++) {
-    earlyRatArea.appendChild(createRat("early-rat"));
-  }
-}
-
-
-// more rats
-
-const moreRatArea = document.getElementById("more-rats");
-
-if (moreRatArea) {
-  for (let i = 0; i < 12; i++) {
-    const rat = createRat("middle-rat");
-
-    rat.style.transform =
-      `rotate(${Math.random() * 40 - 20}deg)`;
-
-    moreRatArea.appendChild(rat);
-  }
+  earlyRatArea.appendChild(
+    createRat("early-rat")
+  );
 }
 
 
@@ -122,16 +106,16 @@ let invasionStarted = false;
 function startRatInvasion() {
   if (!ratStorm || !invasion) return;
 
-  const totalRats = 280;
+  const totalRats = 110;
 
   for (let i = 0; i < totalRats; i++) {
     const rat = createRat("invading-rat");
 
-    const size = Math.random() * 150 + 65;
+    const size = Math.random() * 115 + 65;
 
     rat.style.width = size + "px";
-    rat.style.left = Math.random() * 98 + "%";
-    rat.style.top = Math.random() * 96 + "%";
+    rat.style.left = Math.random() * 96 + "%";
+    rat.style.top = Math.random() * 95 + "%";
 
     rat.style.setProperty(
       "--rotation",
@@ -146,6 +130,8 @@ function startRatInvasion() {
 
     ratStorm.appendChild(rat);
   }
+
+  invasion.classList.add("rat-takeover");
 }
 
 
@@ -163,6 +149,4 @@ if (invasion && "IntersectionObserver" in window) {
   });
 
   invasionObserver.observe(invasion);
-} else if (invasion) {
-  startRatInvasion();
 }
