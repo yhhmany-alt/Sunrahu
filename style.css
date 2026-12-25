@@ -115,7 +115,7 @@ h1 {
 }
 
 .random-placement {
-  min-height: 170px;
+  min-height: 130px;
   padding: 65px 20px;
 }
 
@@ -127,6 +127,13 @@ h1 {
   margin: 0 auto;
 }
 
+.tiny-text {
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+/* first rat */
+
 .rat-area {
   padding: 90px 20px 150px;
   font-family: Georgia, serif;
@@ -134,21 +141,12 @@ h1 {
 }
 
 .early-rat {
-  display: inline-block;
+  display: block;
   width: 175px;
-  max-width: 40%;
+  max-width: 65%;
   height: auto;
-  margin: 30px 8px;
-  vertical-align: middle;
-}
-
-.middle-rat {
-  display: inline-block;
-  width: 145px;
-  max-width: 35%;
-  height: auto;
-  margin: 20px 8px;
-  vertical-align: middle;
+  margin: 30px auto;
+  transform: rotate(-4deg);
 }
 
 /* scroll reveal */
@@ -169,7 +167,7 @@ h1 {
 /* the invasion */
 
 .invasion {
-  min-height: 180vh;
+  min-height: 160vh;
   position: relative;
   overflow: hidden;
   padding: 90px 10px;
@@ -209,6 +207,23 @@ h1 {
   opacity: 0;
   transform: rotate(var(--rotation)) scale(0.2);
   animation: ratAppear 0.55s ease forwards;
+}
+
+/* tiny photo credit */
+
+.photo-credit {
+  position: absolute;
+  z-index: 6;
+  bottom: 12px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  font-size: 9px;
+  color: #80788e;
+}
+
+.photo-credit a {
+  color: inherit;
 }
 
 /* animations */
