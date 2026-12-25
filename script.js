@@ -1,26 +1,6 @@
 
 // sunrahu christmas
 
-// snowflakes
-
-const snowLayer = document.getElementById("snow-layer");
-
-if (snowLayer) {
-  for (let i = 0; i < 35; i++) {
-    const snowflake = document.createElement("span");
-
-    snowflake.className = "snowflake";
-    snowflake.textContent = Math.random() > 0.5 ? "❄" : "·";
-    snowflake.style.left = Math.random() * 100 + "%";
-    snowflake.style.fontSize = Math.random() * 10 + 8 + "px";
-    snowflake.style.animationDuration = Math.random() * 10 + 8 + "s";
-    snowflake.style.animationDelay = Math.random() * -15 + "s";
-
-    snowLayer.appendChild(snowflake);
-  }
-}
-
-
 // scroll reveals
 
 const revealItems = document.querySelectorAll(".reveal");
@@ -68,7 +48,7 @@ function addImage(containerId, imageUrl, altText) {
 }
 
 
-// makima and yor
+// original images
 
 addImage(
   "mommy-one",
@@ -105,36 +85,34 @@ function createRat(className) {
 }
 
 
-// a few rats early on
+// first rats
 
 const earlyRatArea = document.getElementById("early-rats");
 
 if (earlyRatArea) {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     earlyRatArea.appendChild(createRat("early-rat"));
   }
 }
 
 
-// more rats in the middle
+// more rats
 
-const middleRatArea = document.getElementById("middle-rats");
+const moreRatArea = document.getElementById("more-rats");
 
-if (middleRatArea) {
-  for (let i = 0; i < 8; i++) {
+if (moreRatArea) {
+  for (let i = 0; i < 12; i++) {
     const rat = createRat("middle-rat");
 
-    rat.style.setProperty(
-      "--rotation",
-      Math.random() * 35 - 17 + "deg"
-    );
+    rat.style.transform =
+      `rotate(${Math.random() * 40 - 20}deg)`;
 
-    middleRatArea.appendChild(rat);
+    moreRatArea.appendChild(rat);
   }
 }
 
 
-// the final invasion
+// the invasion
 
 const invasion = document.getElementById("invasion");
 const ratStorm = document.getElementById("rat-storm");
@@ -144,7 +122,7 @@ let invasionStarted = false;
 function startRatInvasion() {
   if (!ratStorm || !invasion) return;
 
-  const totalRats = 260;
+  const totalRats = 280;
 
   for (let i = 0; i < totalRats; i++) {
     const rat = createRat("invading-rat");
@@ -185,4 +163,6 @@ if (invasion && "IntersectionObserver" in window) {
   });
 
   invasionObserver.observe(invasion);
+} else if (invasion) {
+  startRatInvasion();
 }
